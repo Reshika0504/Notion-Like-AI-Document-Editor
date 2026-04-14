@@ -10,6 +10,11 @@ A polished frontend project that combines a block-based writing canvas with AI d
 - AI actions for summarize, rewrite, and idea generation
 - Auto-save and offline persistence via Zustand + localStorage
 
+## Live Demo
+
+- You can test my Notion-Like-AI Document Editor here!!
+- https://notion-like-ai-document-editor.vercel.app/
+
 ## Stack
 
 - React
