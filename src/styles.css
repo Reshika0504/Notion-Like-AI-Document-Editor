@@ -1,0 +1,346 @@
+:root {
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #111318;
+  background:
+    radial-gradient(circle at top left, rgba(255, 215, 153, 0.85), transparent 28%),
+    radial-gradient(circle at right 20%, rgba(132, 204, 255, 0.5), transparent 22%),
+    linear-gradient(180deg, #f4efe6 0%, #f6f7fb 100%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+textarea {
+  width: 100%;
+  border: 0;
+  resize: none;
+  background: transparent;
+  color: inherit;
+  outline: none;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 40px 24px 56px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 24px;
+  align-items: end;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(17, 19, 24, 0.08);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(2.8rem, 6vw, 5.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  max-width: 10ch;
+  margin: 18px 0 14px;
+}
+
+.hero p,
+.section-header p,
+.panel-header p {
+  margin: 0;
+  max-width: 64ch;
+  color: rgba(17, 19, 24, 0.72);
+}
+
+.hero-card,
+.editor-stack,
+.ai-panel {
+  border: 1px solid rgba(17, 19, 24, 0.08);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 80px rgba(74, 57, 31, 0.12);
+}
+
+.hero-card {
+  border-radius: 28px;
+  padding: 22px;
+  display: grid;
+  gap: 18px;
+}
+
+.hero-card div {
+  display: grid;
+  gap: 4px;
+}
+
+.hero-card span,
+.block-label,
+.output-meta span {
+  color: rgba(17, 19, 24, 0.56);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.hero-card strong {
+  font-size: 1.05rem;
+}
+
+.hero-card button,
+.ai-actions button {
+  border: 0;
+  border-radius: 16px;
+  padding: 14px 18px;
+  background: #111318;
+  color: #f6f7fb;
+  transition: transform 140ms ease, opacity 140ms ease, background 140ms ease;
+}
+
+.hero-card button:hover,
+.ai-actions button:hover {
+  transform: translateY(-1px);
+  opacity: 0.96;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(320px, 420px);
+  gap: 24px;
+  align-items: start;
+}
+
+.section-header {
+  margin-bottom: 16px;
+}
+
+.section-header h2,
+.panel-header h2 {
+  margin: 8px 0 6px;
+  font-size: 1.4rem;
+}
+
+.editor-stack {
+  border-radius: 30px;
+  padding: 18px;
+}
+
+.block-card {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 12px;
+  padding: 14px 10px;
+  border-radius: 20px;
+  transition: background 160ms ease, transform 160ms ease, border-color 160ms ease;
+  border: 1px solid transparent;
+}
+
+.block-card:hover,
+.block-card.active {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(17, 19, 24, 0.08);
+}
+
+.block-card.dragging {
+  transform: scale(0.99);
+  opacity: 0.6;
+}
+
+.drag-handle {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  border: 0;
+  background: rgba(17, 19, 24, 0.06);
+  color: rgba(17, 19, 24, 0.56);
+}
+
+.block-body {
+  position: relative;
+}
+
+.editable-shell {
+  margin: 0;
+}
+
+.editable-shell textarea {
+  min-height: 32px;
+}
+
+.block-heading1 textarea {
+  font-size: 2.3rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+.block-heading2 textarea {
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.block-heading3 textarea {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.block-quote {
+  border-left: 3px solid rgba(17, 19, 24, 0.14);
+  padding-left: 14px;
+}
+
+.block-code {
+  background: #12161f;
+  border-radius: 18px;
+  padding: 14px;
+  color: #ecf2ff;
+}
+
+.block-code textarea {
+  font-family: "IBM Plex Mono", "Consolas", monospace;
+}
+
+.list-marker {
+  display: inline-block;
+  width: 24px;
+  color: rgba(17, 19, 24, 0.52);
+}
+
+.image-block {
+  display: grid;
+  gap: 12px;
+}
+
+.image-block textarea {
+  border-radius: 16px;
+  padding: 12px 14px;
+  background: rgba(17, 19, 24, 0.05);
+}
+
+.image-block img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.slash-menu {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 10px);
+  left: 0;
+  width: min(100%, 360px);
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 20px;
+  background: #111318;
+  box-shadow: 0 20px 50px rgba(17, 19, 24, 0.18);
+}
+
+.slash-menu button {
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  border: 0;
+  border-radius: 14px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f8f9fc;
+}
+
+.slash-menu span {
+  color: rgba(248, 249, 252, 0.72);
+}
+
+.ai-panel {
+  border-radius: 30px;
+  padding: 22px;
+  position: sticky;
+  top: 20px;
+}
+
+.ai-actions {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.ai-actions button.selected {
+  background: #d45c2c;
+}
+
+.ai-output {
+  border-radius: 22px;
+  background: rgba(17, 19, 24, 0.04);
+  padding: 16px;
+}
+
+.ai-output pre {
+  white-space: pre-wrap;
+  margin: 12px 0 0;
+  font-family: "IBM Plex Mono", "Consolas", monospace;
+  font-size: 0.94rem;
+}
+
+@media (max-width: 1040px) {
+  .hero,
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    max-width: 12ch;
+  }
+
+  .ai-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 680px) {
+  .app-shell {
+    padding: 24px 16px 40px;
+  }
+
+  .hero h1 {
+    font-size: 2.8rem;
+  }
+
+  .editor-stack,
+  .ai-panel,
+  .hero-card {
+    border-radius: 24px;
+  }
+}
