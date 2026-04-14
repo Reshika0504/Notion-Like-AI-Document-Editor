@@ -28,4 +28,8 @@ Create a `.env` file from `.env.example` if you want live OpenAI responses.
 
 ## Production note
 
-The current AI integration uses a client-side API key for fast local prototyping. For production, proxy OpenAI calls through a backend or edge function.
+The AI integration is configured for a Vercel serverless function at `/api/ai`.
+
+- Vercel environment variable: `OPENAI_API_KEY`
+- Frontend never receives the OpenAI secret
+- For local server-side testing, prefer `vercel dev`
